@@ -27,22 +27,22 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       /* ── Paleta clara: branco + dourado âmbar ── */
-      --gold:       #C8960C;
-      --gold-light: #D7A51E;
-      --gold-dark:  #8C6909;
-      --gold-glow:  rgba(200,150,12,.12);
-      --bg:         #ffffff;
-      --surface:    #f7f5ef;
-      --card:       #ffffff;
-      --card-hover: #fbfaf6;
-      --border:     #e5e1d8;
-      --border-gold:#dfc574;
-      --text:       #171510;
-      --muted:      #746f62;
-      --white:      #ffffff;
+      --gold:       #AD5F45;
+      --gold-light: #C0765B;
+      --gold-dark:  #7E402C;
+      --gold-glow:  rgba(173,95,69,.12);
+      --bg:         #FCF8F5;
+      --surface:    #F3E8E1;
+      --card:       #FCF8F5;
+      --card-hover: #FAF3EF;
+      --border:     #E6D6CD;
+      --border-gold:#DDB0A0;
+      --text:       #2B211D;
+      --muted:      #776660;
+      --white:      #FCF8F5;
       --radius:     12px;
-      --shadow:     0 8px 34px rgba(35,28,8,.10);
-      --shadow-gold:0 8px 24px rgba(200,150,12,.18);
+      --shadow:     0 8px 34px rgba(80,45,30,.10);
+      --shadow-gold:0 8px 24px rgba(173,95,69,.18);
       --font:       'Segoe UI', system-ui, -apple-system, sans-serif;
       --transition: .25s ease;
     }
@@ -91,10 +91,10 @@
     }
     .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
     .btn-ghost {
-      background: rgba(23,21,16,.03); color: var(--text);
+      background: rgba(43,33,29,.03); color: var(--text);
       border: 1px solid var(--border);
     }
-    .btn-ghost:hover { background: rgba(200,150,12,.1); border-color: var(--gold); color: var(--gold); }
+    .btn-ghost:hover { background: rgba(173,95,69,.1); border-color: var(--gold); color: var(--gold); }
     .btn-sm { padding: 8px 16px; font-size: .82rem; }
     .btn-full { width: 100%; justify-content: center; }
 
@@ -162,8 +162,8 @@
       min-height: auto; display: flex; align-items: center;
       position: relative; overflow: hidden;
       background:
-        radial-gradient(circle at 80% 22%, rgba(200,150,12,.12), transparent 32%),
-        linear-gradient(135deg, #ffffff 0%, #fbf8ef 60%, #f1ead7 100%);
+        radial-gradient(circle at 80% 22%, rgba(173,95,69,.12), transparent 32%),
+        linear-gradient(135deg, #FCF8F5 0%, #F8EEE8 60%, #F0DDD2 100%);
     }
     .hero-content { padding-top: 82px; padding-bottom: 20px; max-width: 900px; width: 100%; position: relative; z-index: 1; }
 
@@ -190,7 +190,7 @@
     .hero-desc { display: none; }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(200,150,12,.1); border: 1px solid rgba(200,150,12,.35);
+      background: rgba(173,95,69,.1); border: 1px solid rgba(173,95,69,.35);
       border-radius: 100px; padding: 5px 14px;
       font-size: .73rem; font-weight: 600; letter-spacing: 1.5px;
       text-transform: uppercase; color: var(--gold); margin-bottom: 10px;
@@ -294,7 +294,7 @@
 
     /* ── Cart Drawer ───────────────────────────────────────── */
     #cart-overlay {
-      position: fixed; inset: 0; background: rgba(23,21,16,.32);
+      position: fixed; inset: 0; background: rgba(43,33,29,.32);
       z-index: 950; opacity: 0; pointer-events: none; transition: var(--transition);
     }
     #cart-overlay.open { opacity: 1; pointer-events: all; }
@@ -341,7 +341,7 @@
     #order { background: var(--bg); }
     .order-wrapper { max-width: 760px; margin: 0 auto; }
     .order-note {
-      background: rgba(200,150,12,.08); border: 1px solid var(--border-gold);
+      background: rgba(173,95,69,.08); border: 1px solid var(--border-gold);
       border-radius: 10px; padding: 13px 15px; margin-bottom: 18px;
       color: var(--muted); font-size: .86rem; line-height: 1.55;
     }
@@ -388,7 +388,7 @@
 
     /* ── WA Modal ──────────────────────────────────────────── */
     #wa-modal-overlay {
-      position: fixed; inset: 0; background: rgba(23,21,16,.36); z-index: 980;
+      position: fixed; inset: 0; background: rgba(43,33,29,.36); z-index: 980;
       display: none; align-items: center; justify-content: center; padding: 20px;
     }
     #wa-modal-overlay.open { display: flex; }
@@ -447,7 +447,7 @@
 
     /* ── Footer ────────────────────────────────────────────── */
     #footer {
-      background: #f7f5ef; border-top: 1px solid var(--border);
+      background: #F3E8E1; border-top: 1px solid var(--border);
       padding: 64px 0 32px;
     }
     .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 48px; margin-bottom: 52px; }
@@ -537,7 +537,7 @@
         width: 56px;
         align-items: center; justify-content: flex-end;
         padding-right: 6px;
-        background: linear-gradient(to right, transparent, var(--bg) 70%);
+        background: linear-gradient(to right, transparent, var(--surface) 70%);
         pointer-events: none;
         transition: opacity .35s ease;
       }
@@ -585,6 +585,24 @@
       .pre-order-row .qty-control { width: 100%; justify-content: space-between; }
       .wa-modal-btns { flex-direction: column; }
     }
+  
+    /* ── Proposta: produtos grandes ── */
+    .menu-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 36px 28px; align-items: stretch; }
+    .menu-card, .menu-card.no-photo { display: flex; flex-direction: column; background: transparent; border: 0; border-radius: 0; overflow: visible; min-height: 0; }
+    .menu-card:hover { box-shadow: none; }
+    .menu-media { aspect-ratio: 1 / 1; border-radius: 12px; overflow: hidden; background: #EBDAD1; display: flex; align-items: center; justify-content: center; }
+    .menu-media span { color: var(--gold); opacity: .55; font-size: 1.6rem; letter-spacing: 6px; }
+    .menu-media .menu-thumb { width: 100%; height: 100%; border: 0; transition: transform .4s ease; }
+    .menu-card:hover .menu-thumb { transform: scale(1.04); }
+    .menu-card .menu-card-body { flex: 1; padding: 16px 2px 0; }
+    .menu-name { font-size: 1.25rem; }
+    .menu-desc { font-size: .9rem; }
+    .menu-footer { flex-direction: column; align-items: stretch; padding-top: 6px; }
+    .menu-price { font-size: 1.15rem; color: var(--gold); }
+    .menu-add-row { width: 100%; justify-content: space-between; }
+    .add-to-cart { flex: 1; min-height: 40px; font-size: .88rem; }
+    .qty-btn { width: 36px; height: 36px; }
+    @media(max-width:600px) { .menu-grid { grid-template-columns: 1fr; } .menu-media { aspect-ratio: 4 / 3; } }
   </style>
 </head>
 <body>
@@ -985,14 +1003,14 @@ const MENU = [
     "id": 10,
     "cat": "Entradas",
     "name": "Tempura de gambas",
-    "price": 900,
+    "price": 1000,
     "photo": "tempura-de-gambas.jpg"
   },
   {
     "id": 11,
     "cat": "Entradas",
     "name": "Tempura de legumes",
-    "price": 700,
+    "price": 800,
     "photo": "tempura-de-legumes.jpg"
   },
   {
@@ -1006,7 +1024,7 @@ const MENU = [
     "id": 13,
     "cat": "Entradas",
     "name": "Salada tataki",
-    "price": 1100,
+    "price": 1495,
     "photo": "salada-tataki.jpg"
   },
   {
@@ -1027,7 +1045,7 @@ const MENU = [
     "id": 16,
     "cat": "Combinados",
     "name": "Combo Titanic (100 peças)",
-    "price": 8800,
+    "price": 9000,
     "photo": "combo-titanic-100-pecas.jpg"
   },
   {
@@ -1050,7 +1068,7 @@ const MENU = [
     "id": 19,
     "cat": "Combinados",
     "name": "Combo + salmão (14 peças)",
-    "price": 2090,
+    "price": 2300,
     "photo": "combo-salmao-14-pecas.jpg"
   },
   {
@@ -1095,7 +1113,7 @@ const MENU = [
     "id": 25,
     "cat": "Combinados",
     "name": "Combo hot (16 peças)",
-    "price": 1600,
+    "price": 1500,
     "photo": null
   },
   {
@@ -1146,7 +1164,7 @@ const MENU = [
     "id": 32,
     "cat": "Hossomaki",
     "name": "Hossomaki salmão",
-    "price": 900,
+    "price": 800,
     "photo": "hossomaki-salmao.jpg"
   },
   {
@@ -1160,21 +1178,21 @@ const MENU = [
     "id": 34,
     "cat": "Uramaki",
     "name": "Uramaki california",
-    "price": 606,
+    "price": 700,
     "photo": "uramaki-california.jpg"
   },
   {
     "id": 35,
     "cat": "Uramaki",
     "name": "Uramaki california & atum",
-    "price": 696,
+    "price": 800,
     "photo": "uramaki-california-e-atum.jpg"
   },
   {
     "id": 36,
     "cat": "Uramaki",
     "name": "salmão crocante",
-    "price": 950,
+    "price": 850,
     "photo": "salmao-crocante.jpg"
   },
   {
@@ -1216,14 +1234,14 @@ const MENU = [
     "id": 42,
     "cat": "Temaki",
     "name": "Temaki camarão",
-    "price": 750,
+    "price": 700,
     "photo": "temaki-camarao.jpg"
   },
   {
     "id": 43,
     "cat": "Temaki",
     "name": "Temaki salmão Filadélfia",
-    "price": 800,
+    "price": 750,
     "photo": "temaki-salmao-filadelfia.jpg"
   },
   {
@@ -1266,7 +1284,7 @@ const MENU = [
     "id": 49,
     "cat": "Niguiri",
     "name": "Niguiri salmão",
-    "price": 490,
+    "price": 390,
     "photo": "niguiri-salmao.jpg"
   },
   {
@@ -1280,7 +1298,7 @@ const MENU = [
     "id": 51,
     "cat": "Niguiri",
     "name": "Niguiri atum",
-    "price": 390,
+    "price": 290,
     "photo": "niguiri-atum.jpg"
   },
   {
@@ -1308,7 +1326,7 @@ const MENU = [
     "id": 55,
     "cat": "Sashimi",
     "name": "Sashimi atum",
-    "price": 480,
+    "price": 420,
     "photo": "sashimi-atum.jpg"
   },
   {
@@ -1316,7 +1334,7 @@ const MENU = [
     "cat": "Fusion",
     "name": "Rice roll",
     "desc": "8 peças de maki de folha de arroz com salmão, fruta, delícias do mar, pepino e rúcula",
-    "price": 900,
+    "price": 950,
     "photo": "rice-roll.jpg"
   },
   {
@@ -1337,7 +1355,7 @@ const MENU = [
     "id": 59,
     "cat": "Fusion",
     "name": "Volcano roll",
-    "price": 950,
+    "price": 850,
     "photo": null
   },
   {
@@ -1365,7 +1383,7 @@ const MENU = [
     "id": 63,
     "cat": "Poke bowls",
     "name": "Poke frango teriyaki",
-    "price": 850,
+    "price": 900,
     "photo": null
   },
   {
@@ -1373,14 +1391,14 @@ const MENU = [
     "cat": "Poke bowls",
     "name": "Poke poisson",
     "desc": "Atum, serra e salmão em cubos marinado com frutas da época, pepino, picles de couve roxa e molho bangbang",
-    "price": 950,
+    "price": 1000,
     "photo": "poke-poisson.jpg"
   },
   {
     "id": 65,
     "cat": "Poke bowls",
     "name": "Poke bowl camarão crocante",
-    "price": 900,
+    "price": 1100,
     "photo": "poke-bowl-camarao-crocante.jpg"
   },
   {
@@ -1424,7 +1442,7 @@ const MENU = [
     "cat": "Cervejas",
     "name": "Heineken 0.33L",
     "desc": "",
-    "price": 220,
+    "price": 230,
     "photo": "heineken-0-33l.jpg"
   },
   {
@@ -1440,7 +1458,7 @@ const MENU = [
     "cat": "Cervejas",
     "name": "Somerby maçã 0.33L",
     "desc": "",
-    "price": 350,
+    "price": 300,
     "photo": "somerby-maca-0-33l.jpg"
   },
   {
@@ -1464,7 +1482,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Castro - Tinto",
     "desc": "",
-    "price": 2800,
+    "price": 2100,
     "photo": null
   },
   {
@@ -1472,7 +1490,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Flor de Castro - Tinto",
     "desc": "",
-    "price": 2200,
+    "price": 2100,
     "photo": null
   },
   {
@@ -1480,7 +1498,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Kretxeu - Tinto",
     "desc": "",
-    "price": 1600,
+    "price": 1800,
     "photo": null
   },
   {
@@ -1496,7 +1514,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Cabriz - Tinto",
     "desc": "",
-    "price": 1600,
+    "price": 1900,
     "photo": null
   },
   {
@@ -1512,7 +1530,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Chã - Tinto",
     "desc": "",
-    "price": 1600,
+    "price": 2000,
     "photo": null
   },
   {
@@ -1528,7 +1546,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Fiuza - Tinto",
     "desc": "",
-    "price": 1400,
+    "price": 1700,
     "photo": null
   },
   {
@@ -1544,7 +1562,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Segredo São Miguel - Tinto",
     "desc": "",
-    "price": 1300,
+    "price": 1600,
     "photo": null
   },
   {
@@ -1552,7 +1570,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Silk & Spice - Tinto",
     "desc": "",
-    "price": 1300,
+    "price": 2100,
     "photo": null
   },
   {
@@ -1560,7 +1578,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Care Sobre Lias - Rosé",
     "desc": "",
-    "price": 1700,
+    "price": 1600,
     "photo": null
   },
   {
@@ -1568,7 +1586,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Mateus - Rosé",
     "desc": "",
-    "price": 1600,
+    "price": 1800,
     "photo": null
   },
   {
@@ -1592,7 +1610,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Casal Garcia Sweet - Branco",
     "desc": "",
-    "price": 1400,
+    "price": 1700,
     "photo": null
   },
   {
@@ -1600,7 +1618,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Cabriz - Branco",
     "desc": "",
-    "price": 1600,
+    "price": 1900,
     "photo": null
   },
   {
@@ -1616,7 +1634,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Monte Velho - Branco",
     "desc": "",
-    "price": 1400,
+    "price": 1800,
     "photo": null
   },
   {
@@ -1624,7 +1642,7 @@ const MENU = [
     "cat": "Vinhos",
     "name": "Segredo São Miguel - Branco",
     "desc": "",
-    "price": 1300,
+    "price": 1600,
     "photo": null
   },
   {
@@ -1648,7 +1666,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Aguas das pedras",
     "desc": "",
-    "price": 150,
+    "price": 200,
     "photo": "aguas-das-pedras.jpg"
   },
   {
@@ -1664,7 +1682,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Compal 0.30L",
     "desc": "",
-    "price": 150,
+    "price": 200,
     "photo": "compal-0-30l.jpg"
   },
   {
@@ -1672,7 +1690,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Guarana 0.33L",
     "desc": "",
-    "price": 150,
+    "price": 230,
     "photo": "guarana-0-33l.jpg"
   },
   {
@@ -1680,7 +1698,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Tonic 0.33L",
     "desc": "",
-    "price": 150,
+    "price": 180,
     "photo": "tonic-0-33l.jpg"
   },
   {
@@ -1688,7 +1706,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Fanta 0.33L",
     "desc": "",
-    "price": 140,
+    "price": 180,
     "photo": "fanta-0-33l.jpg"
   },
   {
@@ -1704,7 +1722,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Agua 1.5L",
     "desc": "",
-    "price": 200,
+    "price": 150,
     "photo": "agua-1-5l.jpg"
   },
   {
@@ -1712,7 +1730,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Agua Castelo 0.25L",
     "desc": "",
-    "price": 150,
+    "price": 180,
     "photo": "agua-castelo-0-25l.jpg"
   },
   {
@@ -1720,7 +1738,7 @@ const MENU = [
     "cat": "Outras bebidas",
     "name": "Ice Tea 0.33L",
     "desc": "",
-    "price": 180,
+    "price": 220,
     "photo": "ice-tea-0-33l.jpg"
   },
   {
@@ -1764,14 +1782,14 @@ const MENU = [
     "cat": "Kombini",
     "subcat": "Bowls",
     "name": "Poke Bowl Atum & Salmão",
-    "price": 900
+    "price": 1000
   },
   {
     "id": 115,
     "cat": "Kombini",
     "subcat": "Bowls",
     "name": "Poke Bowl Frango Teriyaki",
-    "price": 800
+    "price": 900
   },
   {
     "id": 116,
@@ -1869,14 +1887,14 @@ const MENU = [
     "cat": "Kombini",
     "subcat": "Special Toasts",
     "name": "Fish Sando",
-    "price": 497
+    "price": 500
   },
   {
     "id": 130,
     "cat": "Kombini",
     "subcat": "Special Toasts",
     "name": "Katsu Sando",
-    "price": 499
+    "price": 500
   },
   {
     "id": 131,
@@ -1981,7 +1999,7 @@ const MENU = [
     "cat": "Kombini",
     "subcat": "Bakery",
     "name": "French Toast",
-    "price": 550
+    "price": 600
   },
   {
     "id": 146,
@@ -2058,7 +2076,7 @@ const MENU = [
     "cat": "Kombini",
     "subcat": "Bakery",
     "name": "Waffles de Batata Doce",
-    "price": 650
+    "price": 700
   },
   {
     "id": 157,
@@ -2315,16 +2333,16 @@ function updateOpenStatus() {
 }
 
 /* ── Render Menu ────────────────────────────────────────────── */
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 12;
 let menuPage = 1;
 
 function renderMenuCard(item) {
   const qty      = cart[item.id]?.qty || 0;
   const priceStr = item.price === 0 ? (currentLang === 'en' ? 'On request' : 'Sob consulta') : formatPrice(item.price);
-  const photo    = item.photo ? `<img class="menu-thumb" src="${item.photo}" alt="${itemName(item)}" loading="lazy" />` : "";
+  const photo    = item.photo ? `<img class="menu-thumb" src="${item.photo}" alt="${itemName(item)}" loading="lazy" onerror="this.outerHTML='<span>ティティ</span>'" />` : "";
   return `
   <div class="menu-card ${item.photo ? "" : "no-photo"}" data-id="${item.id}">
-    ${photo}
+    <div class="menu-media">${photo || "<span>ティティ</span>"}</div>
     <div class="menu-card-body">
       <div class="menu-name">${itemName(item)}</div>
       ${itemDesc(item) ? `<div class="menu-desc">${itemDesc(item)}</div>` : ""}
