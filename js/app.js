@@ -1,4 +1,15 @@
-const CATEGORIES = [...new Set(MENU.map(i => i.cat))];
+// Preenchidos por loadMenu() no arranque (ver js/menu-source.js).
+let MENU = [];
+let CATEGORIES = [];
+let DRINK_CATS = [];
+let menuLoaded = false;
+
+// O menu pode vir da API: escapar sempre o texto antes de o pôr em HTML.
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+  ));
+}
 
 function itemName(item) {
   return item.name;
@@ -46,13 +57,13 @@ let menuPage = 1;
 function renderMenuCard(item) {
   const qty      = cart[item.id]?.qty || 0;
   const priceStr = item.price === 0 ? (currentLang === 'en' ? 'On request' : 'Sob consulta') : formatPrice(item.price);
-  const photo    = item.photo ? `<img class="menu-thumb" src="${item.photo}" alt="${itemName(item)}" loading="lazy" onerror="this.outerHTML='<span>ティティ</span>'" />` : "";
+  const photo    = item.photo ? `<img class="menu-thumb" src="${escapeHtml(item.photo)}" alt="${escapeHtml(itemName(item))}" loading="lazy" onerror="this.outerHTML='<span>ティティ</span>'" />` : "";
   return `
   <div class="menu-card ${item.photo ? "" : "no-photo"}" data-id="${item.id}">
     <div class="menu-media">${photo || "<span>ティティ</span>"}</div>
     <div class="menu-card-body">
-      <div class="menu-name">${itemName(item)}</div>
-      ${itemDesc(item) ? `<div class="menu-desc">${itemDesc(item)}</div>` : ""}
+      <div class="menu-name">${escapeHtml(itemName(item))}</div>
+      ${itemDesc(item) ? `<div class="menu-desc">${escapeHtml(itemDesc(item))}</div>` : ""}
       <div class="menu-footer">
         <div class="menu-price">${priceStr}</div>
         <div class="menu-add-row">
@@ -72,15 +83,21 @@ function renderMenuCard(item) {
 
 function renderMenu() {
   const allCats = ["Todos", ...CATEGORIES];
+  const grid = document.getElementById('menuGrid');
+  if (!menuLoaded) {
+    document.getElementById('menuCats').innerHTML = '';
+    grid.innerHTML = `<p class="menu-loading" style="grid-column:1/-1;text-align:center;color:var(--muted)">${UI[currentLang].loadingMenu}</p>`;
+    return;
+  }
+
   document.getElementById('menuCats').innerHTML = allCats.map(c =>
-    `<button class="cat-btn ${c === currentCat ? 'active' : ''}" onclick="filterMenu('${c}')">${catLabel(c)}</button>`
+    `<button class="cat-btn ${c === currentCat ? 'active' : ''}" data-cat="${escapeHtml(c)}" onclick="filterMenu(this.dataset.cat)">${escapeHtml(catLabel(c))}</button>`
   ).join('');
 
   const filtered = currentCat === 'Todos' ? MENU : MENU.filter(i => i.cat === currentCat);
   const visible  = filtered.slice(0, menuPage * PAGE_SIZE);
   const remaining = filtered.length - visible.length;
 
-  const grid = document.getElementById('menuGrid');
   grid.innerHTML = visible.map(renderMenuCard).join('');
 
   // "Ver mais" button
@@ -136,7 +153,7 @@ function updateCartUI() {
     : items.map(({item, qty}) => `
         <div class="cart-item">
           <div style="flex:1">
-            <div class="cart-item-name">${itemName(item)}</div>
+            <div class="cart-item-name">${escapeHtml(itemName(item))}</div>
             <div class="cart-item-sub">${qty}× · ${formatPrice(item.price * qty)}</div>
           </div>
           <button class="cart-item-remove" onclick="removeFromCart(${item.id})">✕</button>
@@ -147,7 +164,7 @@ function updateCartUI() {
   prev.innerHTML = items.length === 0
     ? `<p>${UI[currentLang].noCart}</p>`
     : items.map(({item,qty}) =>
-        `<div class="preview-item"><span>${qty}× ${itemName(item)}</span><span>${formatPrice(item.price * qty)}</span></div>`
+        `<div class="preview-item"><span>${qty}× ${escapeHtml(itemName(item))}</span><span>${formatPrice(item.price * qty)}</span></div>`
       ).join('') +
       `<div class="preview-item preview-total"><span>${UI[currentLang].total}</span><span>${formatPrice(total)}</span></div>`;
 
@@ -274,10 +291,10 @@ function togglePreOrder(radio) {
 
 function renderPreOrderMenu() {
   document.getElementById('preOrderMenu').innerHTML =
-    MENU.filter(m => m.price > 0 && !["Cervejas","Vinhos","Outras bebidas","Kombini"].includes(m.cat)).map(item => `
+    MENU.filter(m => m.price > 0 && !DRINK_CATS.includes(m.cat)).map(item => `
       <div class="pre-order-row">
         <div class="pre-order-main">
-          <span class="pre-order-name">${itemName(item)}</span>
+          <span class="pre-order-name">${escapeHtml(itemName(item))}</span>
           <span class="pre-order-price">${formatPrice(item.price)}</span>
         </div>
         <div class="qty-control">
@@ -506,6 +523,17 @@ applyStaticText();
 renderTakeawayTimes();
 renderMenu();
 updateCartUI();
+
+loadMenu().then(menu => {
+  MENU = menu.items;
+  CATEGORIES = menu.categories;
+  DRINK_CATS = menu.drinkCats;
+  menuLoaded = true;
+  renderMenu();
+  updateCartUI();
+  // As categorias só agora existem: voltar a avaliar a dica de scroll.
+  document.getElementById('menuCats')?.dispatchEvent(new Event('scroll'));
+});
 
 // ── Mobile scroll hint ──────────────────────────────────────────
 (function() {

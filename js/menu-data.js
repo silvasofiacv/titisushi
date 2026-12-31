@@ -1,8 +1,8 @@
 /* ═══════════════════════════════════════════════════
-   MENU DATA  ─  46 itens com fotos Unsplash temáticas
-   ⚠️  Atualize preços conforme o menu real do restaurante
+   MENU LOCAL  ─  usado quando CONFIG.menuSource = "local"
+   ou quando a API do Pagali Food não responde.
 ═══════════════════════════════════════════════════ */
-const MENU = [
+const LOCAL_MENU = [
   {
     "id": 1,
     "cat": "Entradas",
