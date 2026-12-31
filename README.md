@@ -11,7 +11,7 @@ Site estático do menu, encomendas e reservas do Titi Sushi Lounge, publicado em
 ├── css/
 │   └── styles.css        # Todos os estilos
 ├── js/
-│   ├── config.js         # Configuração (WhatsApp, Notion, reservas)
+│   ├── config.js         # Configuração (WhatsApp, reservas)
 │   ├── menu-data.js      # Itens do menu, preços e fotos
 │   ├── i18n.js           # Traduções PT/EN
 │   └── app.js            # Lógica: menu, carrinho, encomendas, reservas

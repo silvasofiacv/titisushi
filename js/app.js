@@ -254,17 +254,10 @@ function previewOrder() {
 
 function closeWAModal() { document.getElementById('wa-modal-overlay').classList.remove('open'); }
 
-async function sendOrder() {
-  const msg   = buildWAMessage();
-  const name  = document.getElementById('ordName').value.trim();
-  const phone = document.getElementById('ordPhone').value.trim();
-  const tipo  = document.querySelector('input[name="tipo"]:checked').value;
-  const addr  = tipo === 'delivery' ? document.getElementById('ordAddress').value.trim() : '';
-  const items = Object.values(cart);
-  const total = items.reduce((s,i) => s + i.item.price * i.qty, 0);
+function sendOrder() {
+  const msg = buildWAMessage();
   closeWAModal();
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
-  try { await notionCreateOrder({name, phone, tipo, addr, items, total}); } catch(e) {}
   document.getElementById('orderSuccess').style.display = 'block';
   showToast('✅ Pedido enviado!');
   setTimeout(() => { cart = {}; updateCartUI(); renderMenu(); }, 1500);
@@ -317,7 +310,7 @@ function checkAvailability(date, time) {
   return conflicts.length < CONFIG.maxTablesPerSlot;
 }
 
-async function submitReserva() {
+function submitReserva() {
   const name   = document.getElementById('resName').value.trim();
   const phone  = document.getElementById('resPhone').value.trim();
   const date   = document.getElementById('resDate').value;
@@ -367,53 +360,10 @@ async function submitReserva() {
   }
   if (notes) wm += `\n*Notas:* ${notes}\n`;
 
-  try { await notionCreateReservation({name, phone, date, time, people, notes, preItems}); } catch(e) {}
-
   window.open(`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(wm)}`, '_blank');
   document.getElementById('resSuccess').style.display = 'block';
   avEl.textContent = '✅ Mesa reservada com sucesso!';
   showToast('✅ Reserva efetuada!');
-}
-
-/* ── Notion API ─────────────────────────────────────────────── */
-async function notionAPI(ep, body) {
-  if (!CONFIG.notionToken || CONFIG.notionToken === 'SEU_TOKEN_NOTION_AQUI') return;
-  return fetch(`https://api.notion.com/v1/${ep}`, {
-    method: 'POST',
-    headers: { 'Authorization': `Bearer ${CONFIG.notionToken}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  }).then(r => r.json());
-}
-
-async function notionCreateOrder({name, phone, tipo, addr, items, total}) {
-  await notionAPI('pages', {
-    parent: { database_id: CONFIG.notionOrdersDbId },
-    properties: {
-      "Nome":      { title: [{ text: { content: name || 'Sem nome' } }] },
-      "Telefone":  { phone_number: phone },
-      "Tipo":      { select: { name: tipo === 'delivery' ? 'Delivery' : 'Takeaway' } },
-      "Morada":    { rich_text: [{ text: { content: addr } }] },
-      "Itens":     { rich_text: [{ text: { content: items.map(({item,qty}) => `${qty}× ${itemName(item)}`).join(', ') } }] },
-      "Total CVE": { number: total },
-      "Data":      { date: { start: new Date().toISOString() } },
-      "Estado":    { select: { name: 'Pendente' } },
-    },
-  });
-}
-
-async function notionCreateReservation({name, phone, date, time, people, notes, preItems}) {
-  await notionAPI('pages', {
-    parent: { database_id: CONFIG.notionReservationsDbId },
-    properties: {
-      "Nome":       { title: [{ text: { content: name } }] },
-      "Telefone":   { phone_number: phone },
-      "Data":       { date: { start: `${date}T${time}:00` } },
-      "Pessoas":    { rich_text: [{ text: { content: people } }] },
-      "Pré-pedido": { rich_text: [{ text: { content: preItems.map(({item, qty}) => `${qty}× ${itemName(item)}`).join(', ') || 'Nenhum' } }] },
-      "Notas":      { rich_text: [{ text: { content: notes || '' } }] },
-      "Estado":     { select: { name: 'Confirmada' } },
-    },
-  });
 }
 
 /* ── Toast ──────────────────────────────────────────────────── */
